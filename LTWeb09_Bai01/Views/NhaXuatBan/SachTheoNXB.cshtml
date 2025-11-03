@@ -1,0 +1,51 @@
+﻿@model IEnumerable<LTWeb09_Bai01.Models.Sach>
+
+@{
+    ViewBag.Title = "Sách theo NXB";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+</head>
+<body>
+    <div class="container mt-3">
+        <h3 class="text-center mb-3">SÁCH THEO NHÀ XUẤT BẢN</h3>
+
+        @if (Model != null && Model.Any())
+        {
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+                @foreach (var s in Model)
+                {
+                    <div class="col">
+                        <div class="card shadow-sm h-100 d-flex flex-column">
+                            <a href="@Url.Action("ChiTiet", "Sach", new { masach = s.MaSach })" class="text-decoration-none">
+                                <img src="~/Images/@s.AnhBia" class="card-img-top product-img" alt="@s.TenSach" />
+                            </a>
+
+                            <div class="card-body d-flex flex-column text-center">
+                                <h6 class="card-title text-truncate fw-bold">@s.TenSach</h6>
+
+                                <a href="@Url.Action("ChiTiet", "Sach", new { masach = s.MaSach })" class="btn btn-sm btn-primary mt-auto w-auto mx-auto">
+                                    Xem chi tiết
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-warning text-center mt-4 shadow-sm">
+                Không có sách nào của nhà xuất bản này!
+            </div>
+        }
+    </div>
+</body>
+</html>
+

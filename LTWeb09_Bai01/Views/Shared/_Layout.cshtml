@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    <link rel="stylesheet" href="~/Content/CSS.css"/>
+    <link rel="stylesheet" href="~/Content/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <img src="~/Images/logo.jpg" alt="Logo" height="40" />
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-3 mb-2 mb-lg-0">
+                        <li class="nav-item me-3">
+                            <a class="nav-link text-primary" href="@Url.Action("TrangChu","Sach")">Trang chủ</a>
+                        </li>
+
+                        <li class="nav-item me-3">
+                            <a class="nav-link text-primary" href="@Url.Action("LienHe","Sach")">Liên hệ</a>
+                        </li>
+
+                        <li class="nav-item me-3">
+                            <a class="nav-link text-primary" href="@Url.Action("TimKiemNangCao","TimKiem")">Tìm kiếm</a>
+                        </li>
+
+                        @if (Session["TaiKhoan"] == null)
+                        {
+                            <li class="nav-item me-3">
+                                <a class="nav-link text-primary" href="@Url.Action("DangKy","KhachHang")">
+                                   Đăng ký
+                                </a>
+                            </li>
+                            <li class="nav-item me-3">
+                                <a class="nav-link text-primary" href="@Url.Action("DangNhap","KhachHang")">
+                                   Đăng nhập
+                                </a>
+                            </li>
+                        }
+                        else
+                        {
+                            var kh = (LTWeb09_Bai01.Models.KhachHang)Session["TaiKhoan"];
+                            <li class="nav-item me-3">
+                                <span class="nav-link text-success fw-semibold">
+                                    <i class="bi bi-person-circle"></i> Xin chào, @kh.HoTen
+                                </span>
+                            </li>
+                            <li class="nav-item me-3">
+                                <a class="nav-link text-danger" href="@Url.Action("DangXuat","KhachHang")">
+                                    Đăng xuất
+                                </a>
+                            </li>
+                        }
+                    </ul>
+
+                </div>
+
+                <form class="d-flex" action="@Url.Action("TrangChu", "Sach")" method="get">
+                    <input type="text" name="keyword" class="form-control me-2" placeholder="Search" />
+                    <button type="submit" class="btn ms-2"><i class="bi bi-search" style="color: orangered"></i></button>
+                </form>
+
+                <div class="dropdown ms-3">
+                    <button class="btn btn-secondary text-white dropdown-toggle" type="button" id="langDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-translate"></i> Language
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="langDropdown">
+                        <li><a class="dropdown-item" href="#">Vietnamese</a></li>
+                        <li><a class="dropdown-item" href="#">English</a></li>
+                        <li><a class="dropdown-item" href="#">French</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <div class="col-md-3 mb-4">
+                @Html.Action("DSMenu_ChuDe", "Sach")<br />
+                @Html.Action("DSMenu_NXB", "Sach")
+            </div>
+
+            <div class="col-md-9">
+                <div id="bannerCarousel" class="carousel slide mb-4 shadow-sm rounded-3 overflow-hidden" data-bs-ride="carousel" data-bs-interval="3000">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="~/Images/banner1.jpg" class="d-block w-100" alt="Banner 1">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="~/Images/banner2.jpg" class="d-block w-100" alt="Banner 2">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="~/Images/banner3.jpg" class="d-block w-100" alt="Banner 3">
+                        </div>
+                    </div>
+
+                    <button class="carousel-control-prev" type="button" data-bs-target="#bannerCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Previous</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#bannerCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Next</span>
+                    </button>
+                </div>
+
+                <div>
+                    @RenderBody()
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="mt-5 text-white" style="background-color: orangered;">
+        <div class="container text-center py-2">
+            <p class="mb-0">Liên hệ Khoa Công nghệ Thông tin - Trường Đại học Công Thương Tp.HCM. Link: fanpage và link: youtube</p>
+            <p class="mb-0">Địa chỉ: 140 Lê Trọng Tấn. Phường Tây Thạnh. Quận Tân Phú. Tp.HCM. ĐT: (028) 38161673 (ext 136). Mail: kcntt@huit.edu.vn</p>
+        </div>
+    </footer>
+
+    <script src="~/Scripts/bootstrap.bundle.min.js"></script>
+</body>
+</html>
